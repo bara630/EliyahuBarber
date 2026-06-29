@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>המספרה אליהו — דוגמה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Heebo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#15171A;--charcoal:#1E2125;--card:#262A2F;--bone:#ECEAE4;--amber:#D98E3A;--amber2:#EBA755;--muted:#93948F;--line:rgba(236,234,228,0.12)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--bone);font-family:'Heebo',sans-serif;line-height:1.7}
+  h1,h2,h3{font-family:'Oswald',sans-serif;line-height:1.1}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+  nav{position:sticky;top:0;z-index:50;background:rgba(21,23,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1060px;margin:0 auto}
+  .logo{font-family:'Oswald';font-weight:700;font-size:1.3rem}
+  .logo span{color:var(--amber)}
+  .nav-links{display:flex;gap:26px;font-size:.95rem;color:var(--muted)}
+  .nav-links a:hover{color:var(--bone)}
+  .btn{display:inline-flex;gap:8px;background:var(--amber);color:var(--ink);font-family:'Oswald';font-weight:600;padding:12px 24px;border-radius:3px;transition:.2s;border:none;cursor:pointer}
+  .btn:hover{background:var(--amber2);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;border:1px solid var(--amber);color:var(--amber)}
+  .btn-ghost:hover{background:var(--amber);color:var(--ink)}
+  @media(max-width:760px){.nav-links{display:none}}
+  .hero{position:relative;padding:110px 0 96px;background:radial-gradient(circle at 18% 30%,rgba(217,142,58,.12),transparent 55%)}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;letter-spacing:.1em;color:var(--muted);margin-bottom:24px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#5fbf6b;box-shadow:0 0 10px #5fbf6b}
+  .hero h1{font-size:clamp(2.6rem,8vw,5rem);font-weight:700;text-transform:uppercase}
+  .hero h1 em{font-style:normal;color:var(--amber);display:block}
+  .hero p{max-width:480px;margin:22px 0 34px;color:var(--muted);font-size:1.1rem}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .stat-strip{display:flex;gap:40px;margin-top:50px;flex-wrap:wrap}
+  .stat .n{font-family:'Oswald';font-weight:700;font-size:2rem;color:var(--amber)}
+  .stat .l{font-size:.88rem;color:var(--muted)}
+  section{padding:80px 0}
+  .eyebrow{font-family:'Oswald';text-transform:uppercase;letter-spacing:.2em;font-size:.78rem;color:var(--amber);margin-bottom:12px}
+  .sec-title{font-size:clamp(1.9rem,5vw,2.8rem);font-weight:600;text-transform:uppercase;margin-bottom:8px}
+  .services{background:var(--charcoal)}
+  .price-list{margin-top:38px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  .price-row{display:flex;justify-content:space-between;align-items:baseline;padding:20px 6px;border-bottom:1px dashed var(--line);gap:14px}
+  .price-row .name{font-family:'Oswald';font-weight:500;font-size:1.2rem}
+  .price-row .desc{display:block;font-family:'Heebo';font-weight:400;font-size:.84rem;color:var(--muted);margin-top:2px}
+  .price-row .price{font-family:'Oswald';font-weight:600;font-size:1.3rem;color:var(--amber);white-space:nowrap}
+  @media(max-width:760px){.price-list{grid-template-columns:1fr}}
+  .why-grid{margin-top:42px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .why-grid h3{font-size:1.2rem;text-transform:uppercase;margin-bottom:8px}
+  .why-grid p{color:var(--muted);font-size:.95rem}
+  .num{font-family:'Oswald';font-size:2.2rem;color:var(--amber);opacity:.6}
+  @media(max-width:760px){.why-grid{grid-template-columns:1fr}}
+  .gallery{background:var(--charcoal)}
+  .tiles{margin-top:38px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .tile{aspect-ratio:3/4;background:linear-gradient(160deg,#2e2820,#15171a);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:2rem}
+  @media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}}
+  .reviews-grid{margin-top:42px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .review{border:1px solid var(--line);padding:28px;border-radius:4px}
+  .stars{color:var(--amber);letter-spacing:2px;margin-bottom:12px}
+  .review p{margin-bottom:14px}
+  .review .who{font-family:'Oswald';font-size:.9rem;color:var(--muted)}
+  @media(max-width:760px){.reviews-grid{grid-template-columns:1fr}}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center;margin-top:38px}
+  .info-row{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+  .info-ico{font-size:1.3rem;width:30px;text-align:center}
+  .info-row strong{font-family:'Oswald';color:var(--amber)}
+  .cta-box{background:var(--card);border:1px solid var(--line);padding:42px;text-align:center;border-radius:6px}
+  .cta-box h2{font-size:2rem;text-transform:uppercase;margin-bottom:10px}
+  .cta-box p{color:var(--muted);margin-bottom:22px}
+  @media(max-width:760px){.visit-grid{grid-template-columns:1fr;gap:30px}}
+  .note{margin-top:16px;font-size:.84rem;color:var(--muted)}
+  footer{padding:38px 0;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  :focus-visible{outline:2px solid var(--amber2);outline-offset:3px}
+</style>
+</head>
+<body>
+<nav><div class="nav-in">
+  <div class="logo">המספרה <span>אליהו</span></div>
+  <div class="nav-links"><a href="#services">שירותים</a><a href="#why">המספרה</a><a href="#visit">לתיאום</a></div>
+  <a href="#visit" class="btn">תיאום תור</a>
+</div></nav>
+<header class="hero"><div class="wrap">
+  <div class="badge"><span class="dot"></span> פתוח עכשיו · עד 20:00</div>
+  <h1>מספרה של פעם.<em>עם יחס של היום.</em></h1>
+  <p>מספרת גברים בבית וגן, ירושלים. תספורת, זקן וגילוח ברמה הכי גבוהה — מ-151 לקוחות מרוצים.</p>
+  <div class="hero-cta"><a href="#visit" class="btn">תיאום תור</a><a href="tel:+972509094047" class="btn btn-ghost">חייגו אלינו</a></div>
+  <div class="stat-strip">
+    <div class="stat"><div class="n">151</div><div class="l">ביקורות</div></div>
+    <div class="stat"><div class="n">4.7★</div><div class="l">דירוג ממוצע</div></div>
+  </div>
+</div></header>
+<section class="services" id="services"><div class="wrap">
+  <p class="eyebrow">התפריט</p><h2 class="sec-title">שירותים ומחירים</h2>
+  <div class="price-list">
+    <div class="price-row"><div class="name">תספורת גבר <span class="desc">חפיפה, תספורת וסטיילינג</span></div><div class="price">₪70</div></div>
+    <div class="price-row"><div class="name">עיצוב זקן <span class="desc">עיצוב, קו וגימור מגבת חמה</span></div><div class="price">₪40</div></div>
+    <div class="price-row"><div class="name">תספורת + זקן <span class="desc">הקומבינציה המנצחת</span></div><div class="price">₪100</div></div>
+    <div class="price-row"><div class="name">גילוח קלאסי <span class="desc">סכין ומגבת חמה</span></div><div class="price">₪60</div></div>
+    <div class="price-row"><div class="name">תספורת ילד <span class="desc">בסבלנות ובחיוך</span></div><div class="price">₪50</div></div>
+    <div class="price-row"><div class="name">חבילת חתן <span class="desc">טיפוח מלא ליום הגדול</span></div><div class="price">₪150</div></div>
+  </div>
+  <p class="note">* מחירון לדוגמה — יותאם למחירים האמיתיים של העסק.</p>
+</div></section>
+<section id="why"><div class="wrap">
+  <p class="eyebrow">למה אנחנו</p><h2 class="sec-title">למה 151 לקוחות חוזרים</h2>
+  <div class="why-grid">
+    <div><div class="num">01</div><h3>ניסיון אמיתי</h3><p>שנים מאחורי הכיסא, ידיים שיודעות בדיוק מה הן עושות.</p></div>
+    <div><div class="num">02</div><h3>אווירה טובה</h3><p>נכנסים לתספורת, יוצאים עם חיוך. מקום שנעים לחזור אליו.</p></div>
+    <div><div class="num">03</div><h3>תיאום קל</h3><p>קובעים תור בוואטסאפ בפחות מדקה, בלי טלפונים מיותרים.</p></div>
+  </div>
+</div></section>
+<section class="gallery"><div class="wrap">
+  <p class="eyebrow">העבודה</p><h2 class="sec-title">תספורות אחרונות</h2>
+  <div class="tiles"><div class="tile">💈</div><div class="tile">✂️</div><div class="tile">🧔</div><div class="tile">💈</div></div>
+  <p class="note">* כאן ייכנסו תמונות אמיתיות מהמספרה.</p>
+</div></section>
+<section><div class="wrap">
+  <p class="eyebrow">ממליצים</p><h2 class="sec-title">מה הלקוחות אומרים</h2>
+  <div class="reviews-grid">
+    <div class="review"><div class="stars">★★★★★</div><p>"הספר הקבוע שלי כבר שנים. תמיד יוצא מרוצה, תמיד מקצועי."</p><div class="who">— יוסי מ.</div></div>
+    <div class="review"><div class="stars">★★★★★</div><p>"הזקן מעולם לא נראה טוב יותר. ידיים של אומן."</p><div class="who">— אבי ק.</div></div>
+    <div class="review"><div class="stars">★★★★★</div><p>"מקום עם נשמה. הילדים אוהבים לבוא וזה אומר הכל."</p><div class="who">— נתי ש.</div></div>
+  </div>
+</div></section>
+<section id="visit"><div class="wrap">
+  <p class="eyebrow">צרו קשר</p><h2 class="sec-title">בואו להסתפר</h2>
+  <div class="visit-grid">
+    <div>
+      <div class="info-row"><span class="info-ico">📍</span><span><strong>כתובת:</strong> בית וגן 42, ירושלים</span></div>
+      <div class="info-row"><span class="info-ico">🕐</span><span><strong>שעות:</strong> פתוח · סוגר ב-20:00</span></div>
+      <div class="info-row"><span class="info-ico">📞</span><span><strong>טלפון:</strong> 050-909-4047</span></div>
+      <div class="info-row"><span class="info-ico">★</span><span><strong>דירוג:</strong> 4.7 (151 ביקורות)</span></div>
+    </div>
+    <div class="cta-box"><h2>מוכנים לתור?</h2><p>קבעו תור בוואטסאפ בפחות מדקה.</p><a href="#" class="btn">תיאום בוואטסאפ</a></div>
+  </div>
+</div></section>
+<footer><div class="wrap">המספרה אליהו — אתר לדוגמה · נבנה כדי להראות מה אפשר.</div></footer>
+</body>
+</html>
